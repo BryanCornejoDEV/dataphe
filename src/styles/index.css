@@ -1,0 +1,135 @@
+/* index.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+:root {
+  --primary: #43BFEF; /* El celeste del logo */
+  --bg: #050505; /* Fondo casi negro */
+  --bg-2: #0A0A0A; /* Elevación leve */
+  --card-bg: #121212; /* Fondo de tarjetas */
+  --glass-bg: rgba(18, 18, 18, 0.6);
+  --text-main: #FFFFFF;
+  --text-muted: #AFAFAF; /* Color de texto secundario */
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --outline-hover-bg: rgba(255, 255, 255, 0.05);
+  --scrollbar-thumb: #333;
+
+  /* Depth system (Komma-like) */
+  --shadow-panel: 0 20px 70px rgba(0, 0, 0, 0.55);
+  --shadow-float: 0 12px 40px rgba(0, 0, 0, 0.45);
+  --inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --inset-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+  --grid-line: rgba(255, 255, 255, 0.045);
+  --vignette: rgba(0, 0, 0, 0.55);
+}
+
+html[data-theme='light'] {
+  --bg: #F6F7F9;
+  --bg-2: #FFFFFF;
+  --card-bg: #FFFFFF;
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --text-main: #0B0B0B;
+  --text-muted: #4C4C4C;
+  --glass-border: rgba(0, 0, 0, 0.12);
+  --card-border: rgba(0, 0, 0, 0.12);
+  --outline-hover-bg: rgba(0, 0, 0, 0.05);
+  --scrollbar-thumb: rgba(0, 0, 0, 0.25);
+
+  --shadow-panel: 0 18px 60px rgba(0, 0, 0, 0.16);
+  --shadow-float: 0 10px 34px rgba(0, 0, 0, 0.12);
+  --inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  --inset-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.08);
+  --grid-line: rgba(0, 0, 0, 0.06);
+  --vignette: rgba(0, 0, 0, 0.06);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  position: relative;
+  isolation: isolate;
+}
+
+/* Fondo estilo Komma (capas + grid + glows) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(1200px 600px at 20% 10%, rgba(67, 191, 239, 0.14), rgba(0, 0, 0, 0) 55%),
+    radial-gradient(900px 520px at 80% 70%, rgba(67, 191, 239, 0.10), rgba(0, 0, 0, 0) 60%),
+    radial-gradient(700px 420px at 50% 120%, rgba(67, 191, 239, 0.08), rgba(0, 0, 0, 0) 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(0, 0, 0, 0) 30%);
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      var(--grid-line) 0,
+      var(--grid-line) 1px,
+      transparent 1px,
+      transparent 64px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      var(--grid-line) 0,
+      var(--grid-line) 1px,
+      transparent 1px,
+      transparent 64px
+    ),
+    radial-gradient(circle at 50% 40%, rgba(0, 0, 0, 0) 35%, var(--vignette) 92%);
+  opacity: 0.55;
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+.section-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+p {
+  color: var(--text-muted);
+  line-height: 1.6;
+}
